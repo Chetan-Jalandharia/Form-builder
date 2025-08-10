@@ -24,7 +24,7 @@ export const validateField = (value: any, field: FormField): string => {
 
   // Apply each validation rule
   for (const rule of field.validationRules) {
-    const error = applyValidationRule(value, rule, field.type);
+    const error = applyValidationRule(value, rule);
     if (error) {
       return error;
     }
@@ -37,10 +37,9 @@ export const validateField = (value: any, field: FormField): string => {
  * Applies a specific validation rule to a value
  * @param value The value to validate
  * @param rule The validation rule to apply
- * @param fieldType The type of field being validated
  * @returns Error message if validation fails, or empty string if passes
  */
-const applyValidationRule = (value: any, rule: ValidationRule, fieldType: string): string => {
+const applyValidationRule = (value: any, rule: ValidationRule): string => {
   switch (rule.type) {
     case 'required':
       if (value === undefined || value === null || value === '') {

@@ -3,9 +3,6 @@
  */
 export const evaluateDerivedField = (formula: string, parentValues: Record<string, any>): any => {
   try {
-    // Create a safe evaluation context with parent values
-    const evalContext = { ...parentValues };
-    
     // List of allowed functions that can be used in formulas
     const allowedFunctions = {
       // Date functions
